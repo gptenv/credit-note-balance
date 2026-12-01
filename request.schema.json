@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "credit_cents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000000
+    },
+    "invoices": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "open_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "id",
+          "open_cents"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "allocations": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "cents": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "invoice_id",
+          "cents"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "credit_cents",
+    "invoices",
+    "allocations"
+  ],
+  "additionalProperties": false
+}

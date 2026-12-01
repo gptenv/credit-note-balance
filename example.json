@@ -1,0 +1,57 @@
+{
+  "request": {
+    "credit_cents": 1000,
+    "invoices": [
+      {
+        "id": "A",
+        "open_cents": 500
+      },
+      {
+        "id": "B",
+        "open_cents": 1200
+      }
+    ],
+    "allocations": [
+      {
+        "invoice_id": "A",
+        "cents": 500
+      },
+      {
+        "invoice_id": "A",
+        "cents": 20
+      },
+      {
+        "invoice_id": "B",
+        "cents": 600
+      },
+      {
+        "invoice_id": "B",
+        "cents": 400
+      }
+    ]
+  },
+  "result": {
+    "remaining_credit_cents": 100,
+    "accepted_cents": 900,
+    "invoices": [
+      {
+        "id": "A",
+        "open_cents": 0
+      },
+      {
+        "id": "B",
+        "open_cents": 800
+      }
+    ],
+    "rejected": [
+      {
+        "index": 1,
+        "reason": "invoice_balance"
+      },
+      {
+        "index": 2,
+        "reason": "credit_balance"
+      }
+    ]
+  }
+}
